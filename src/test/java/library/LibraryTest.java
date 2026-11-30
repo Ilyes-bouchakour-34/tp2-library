@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -180,5 +181,37 @@ class LibraryTest {
         assertEquals(first, sameIsbn);
         assertEquals(first.hashCode(), sameIsbn.hashCode());
         assertNotEquals(first, otherIsbn);
+    }
+
+    // ---------------------------------------------------------------- search
+
+    @Test
+    void searchFindsTheBooksWhoseTitleContainsTheKeywordIgnoringCase() {
+        library.addBook(new Book("978-0-00-000002-8", "Software Testing", 2019));
+        library.addBook(new Book("978-0-00-000003-5", "Databases", 2020));
+
+        List<Book> found = library.searchByTitle("SOFTWARE");
+
+        assertEquals(2, found.size());
+        assertTrue(found.contains(library.findBook(ISBN)));
+        assertTrue(found.contains(library.findBook("978-0-00-000002-8")));
+    }
+
+    @Test
+    void searchMatchesAKeywordInsideTheTitle() {
+        List<Book> found = library.searchByTitle("engineer");
+
+        assertEquals(1, found.size());
+        assertEquals(ISBN, found.get(0).getIsbn());
+    }
+
+    @Test
+    void searchReturnsAnEmptyListWhenNoTitleMatches() {
+        assertTrue(library.searchByTitle("cooking").isEmpty());
+    }
+
+    @Test
+    void searchWithoutKeywordIsRefused() {
+        assertThrows(IllegalArgumentException.class, () -> library.searchByTitle(null));
     }
 }

@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 
@@ -90,6 +91,27 @@ public class Library {
 
     public List<Loan> getLoans() {
         return Collections.unmodifiableList(loans);
+    }
+
+    // ---------------------------------------------------------------- search
+
+    /**
+     * Returns the books whose title contains the keyword, ignoring case.
+     *
+     * @throws IllegalArgumentException if the keyword is null
+     */
+    public List<Book> searchByTitle(String keyword) {
+        if (keyword == null) {
+            throw new IllegalArgumentException("The keyword is required");
+        }
+        String needle = keyword.toLowerCase(Locale.ROOT);
+        List<Book> result = new ArrayList<>();
+        for (Book book : books.values()) {
+            if (book.getTitle().toLowerCase(Locale.ROOT).contains(needle)) {
+                result.add(book);
+            }
+        }
+        return result;
     }
 
     // ---------------------------------------------------------------- loans
