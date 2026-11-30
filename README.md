@@ -1,4 +1,4 @@
-# Library management – TP 2
+# Library management application – TP 2
 
 Small Java library application (books, copies, members, loans) developed with Git.
 
