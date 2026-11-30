@@ -1,4 +1,4 @@
-package library;
+package library;// edited by the second student
 
 /**
  * A book of the catalogue. Two books are equal when their ISBNs are equal.
